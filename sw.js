@@ -1,9 +1,7 @@
-/* Bruv Lifts offline cache. The page itself is network-first (so updates land), everything else cache-first.
-   Bump C when sprites or icons change. */
-const C = "bruvlifts-v3";
-const SEQ = { idle: 6, talk: 4, jump: 5, sad: 8, run: 6, chain: 6, chill: 6, gest: 6 };
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png", "./bruv/flex.png"];
-for (const [k, n] of Object.entries(SEQ)) for (let i = 0; i < n; i++) ASSETS.push(`./bruv/${k}_${i}.png`);
+/* Lifts offline cache. The page is network-first (so updates land), everything else cache-first.
+   Bump C when the icons change. */
+const C = "bruvlifts-v6";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
