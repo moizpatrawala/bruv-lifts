@@ -315,6 +315,8 @@ body.working .slot{height:clamp(0px,4.5vh,44px)}
 .ex header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .ex h3.d{font-size:30px;line-height:1.05}
 .ex .sub{color:var(--text);font-size:15px;margin-top:5px}
+.facts{margin:2px 0 6px;display:grid;gap:7px}.facts div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.35}.facts dt{color:var(--text3)}.facts dd{margin:0;font-weight:550}
+.line em{white-space:nowrap}
 /* the number is the screen: weight across the full width, buttons under your right thumb */
 .sp{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px;align-items:center;gap:0 10px;min-height:76px}
 .sp .mid{grid-column:1;grid-row:1;display:flex;align-items:baseline;gap:8px;min-width:0}
@@ -368,18 +370,25 @@ const EQ={bb:"Barbell",db:"Dumbbell",machine:"Machine",cable:"Cable",bw:"Bodywei
 const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], DOW3=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], WEEK=[1,2,3,4,5,6,0];
 const EX0=[
 ["bench","Bench Press","Chest","bb"],["incbench","Incline Bench Press","Chest","bb"],["dbbench","Dumbbell Bench Press","Chest","db"],["incdb","Incline Dumbbell Press","Chest","db"],
-["chestpress","Machine Chest Press","Chest","machine"],["fly","Cable Fly","Chest","cable"],["pecdeck","Pec Deck","Chest","machine"],["dips","Dips","Chest","bw"],["pushup","Push-up","Chest","bw"],
-["deadlift","Deadlift","Back","bb"],["row","Barbell Row","Back","bb"],["dbrow","Dumbbell Row","Back","db"],["pullup","Pull-up","Back","bw"],["chinup","Chin-up","Back","bw"],
-["pulldown","Lat Pulldown","Back","cable"],["cablerow","Seated Cable Row","Back","cable"],["tbar","T-Bar Row","Back","machine"],["straightarm","Straight-Arm Pulldown","Back","cable"],["shrug","Dumbbell Shrug","Back","db"],
+["chestpress","Flat Machine Chest Press","Chest","machine"],["fly","Cable Fly","Chest","cable"],["pecdeck","Pec Deck","Chest","machine"],["dips","Chest Dips","Chest","bw"],["pushup","Push-up","Chest","bw"],
+["deadlift","Deadlift","Back","bb"],["row","Barbell Row","Back","bb"],["dbrow","Dumbbell Row","Back","db"],["pullup","Bodyweight Pull-Ups","Back","bw"],["chinup","Chin-up","Back","bw"],
+["pulldown","Lat Pulldown","Back","cable"],["cablerow","Seated Cable Row","Back","cable"],["tbar","Chest-Supported T-Bar Row","Back","machine"],["straightarm","Straight-Arm Cable Pulldown","Back","cable"],["shrug","Dumbbell Shrug","Back","db"],
 ["ohp","Overhead Press","Shoulders","bb"],["dbohp","Seated Dumbbell Press","Shoulders","db"],["arnold","Arnold Press","Shoulders","db"],["lateral","Lateral Raise","Shoulders","db"],
 ["cablelat","Cable Lateral Raise","Shoulders","cable"],["rearfly","Rear Delt Fly","Shoulders","db"],["facepull","Face Pull","Shoulders","cable"],
 ["curl","Barbell Curl","Arms","bb"],["dbcurl","Dumbbell Curl","Arms","db"],["hammer","Hammer Curl","Arms","db"],["preacher","Preacher Curl","Arms","machine"],["cablecurl","Cable Curl","Arms","cable"],["inclinecurl","Incline Dumbbell Curl","Arms","db"],
-["pushdown","Tricep Pushdown","Arms","cable"],["ohext","Overhead Tricep Extension","Arms","cable"],["skull","Skull Crusher","Arms","bb"],["cgbench","Close-Grip Bench Press","Arms","bb"],
+["pushdown","Rope Tricep Pushdown","Arms","cable"],["ohext","Overhead Cable Tricep Extension","Arms","cable"],["skull","Skull Crusher","Arms","bb"],["cgbench","Close-Grip Bench Press","Arms","bb"],
 ["squat","Back Squat","Legs","bb"],["frontsquat","Front Squat","Legs","bb"],["rdl","Romanian Deadlift","Legs","bb"],["legpress","Leg Press","Legs","machine"],["hack","Hack Squat","Legs","machine"],
-["goblet","Goblet Squat","Legs","db"],["lunge","Walking Lunge","Legs","db"],["bulgarian","Bulgarian Split Squat","Legs","db"],["legext","Leg Extension","Legs","machine"],["legcurl","Leg Curl","Legs","machine"],
+["goblet","Goblet Squat","Legs","db"],["lunge","Walking Lunge","Legs","db"],["bulgarian","Supported Bulgarian Split Squat","Legs","db"],["legext","Leg Extension","Legs","machine"],["legcurl","Lying Hamstring Curl","Legs","machine"],
 ["hipthrust","Hip Thrust","Legs","bb"],["calf","Standing Calf Raise","Legs","machine"],["seatedcalf","Seated Calf Raise","Legs","machine"],["abduct","Hip Abduction","Legs","machine"],
 ["hlr","Hanging Leg Raise","Core","bw"],["crunch","Cable Crunch","Core","cable"],["abwheel","Ab Wheel Rollout","Core","bw"],["situp","Decline Sit-up","Core","bw"],["russian","Russian Twist","Core","bw"],
-["csrow","Chest-Supported Row","Back","machine"],["kneeraise","Hanging Knee Raise","Core","bw"],["plank","Plank","Core","bw"]];
+["csrow","Chest-Supported Row","Back","machine"],["kneeraise","Hanging Knee Raise","Core","bw"],["plank","Plank","Core","bw"],
+["mshoulder","Seated Machine Shoulder Press","Shoulders","machine"],["lowfly","Low-to-High Cable Fly","Chest","cable"],["cablelat1","Single-Arm Cable Lateral Raise","Shoulders","cable"],["incmachine","Incline Machine Chest Press","Chest","machine"],["mlateral","Machine Lateral Raise","Shoulders","machine"],["sapushdown","Single-Arm Tricep Pushdown","Arms","cable"],
+["wpullup","Weighted Pull-Ups","Back","bw"],["ngpulldown","Neutral-Grip Lat Pulldown","Back","cable"],["revpec","Reverse Pec Deck","Shoulders","machine"],["cablerevcurl","Cable Reverse Curl","Arms","cable"],["samrow","Single-Arm Supported Machine Row","Back","machine"],["bayesian","Bayesian Cable Curl","Arms","cable"],["revcurl","Reverse Curl","Arms","db"],
+["seatedham","Seated Hamstring Curl","Legs","machine"],["calfpress","Calf Press","Legs","machine"],["mhipthrust","Machine Hip Thrust","Legs","machine"],["revlunge","Supported Reverse Lunge","Legs","db"],["deadbug","Dead Bugs","Core","bw"],["pallof","Pallof Press","Core","cable"],["sideplank","Side Plank","Core","bw"]];
+/* default names that changed; the ids, and so all history, stay the same. A name you typed yourself is left alone. */
+const RENAMED={chestpress:["Machine Chest Press","Flat Machine Chest Press"],dips:["Dips","Chest Dips"],pullup:["Pull-up","Bodyweight Pull-Ups"],tbar:["T-Bar Row","Chest-Supported T-Bar Row"],straightarm:["Straight-Arm Pulldown","Straight-Arm Cable Pulldown"],pushdown:["Tricep Pushdown","Rope Tricep Pushdown"],ohext:["Overhead Tricep Extension","Overhead Cable Tricep Extension"],bulgarian:["Bulgarian Split Squat","Supported Bulgarian Split Squat"],legcurl:["Leg Curl","Lying Hamstring Curl"]};
+/* one-sided moves: a set is both sides, reps are per side */
+const SIDE={cablelat1:"arm",sapushdown:"arm",samrow:"arm",bayesian:"arm",bulgarian:"leg",revlunge:"leg",lunge:"leg",deadbug:"side",pallof:"side",sideplank:"side"};
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);
 function defRoutines(){
   const R=(name,days,items)=>({id:uid(),name,days,items:items.map(([ex,sets,reps])=>({ex,sets,reps}))});
@@ -391,23 +400,39 @@ function defRoutines(){
     R("Legs B",[5],[["hack",4,10],["bulgarian",3,10],["hipthrust",3,10],["legext",3,15],["legcurl",3,12],["seatedcalf",4,15]]),
     R("Arms",[6],[["cgbench",3,8],["curl",3,10],["skull",3,10],["preacher",3,12],["pushdown",3,12],["hammer",3,12]])];
 }
-/* 4-day upper/lower plan, the default split. Reps are the top of each range, so the overload nudge fires when every set gets there. */
-const PLAN_ID="ul4-2026-12",RAMP_END=new Date(2027,0,11).getTime();
-const RAMP=[[new Date(2027,0,4).getTime(),"60–70%"],[RAMP_END,"75–80%"],[new Date(2027,0,18).getTime(),"85–90%"]];
+/* 12-week push/pull/legs, twice a week. `full` is the prescribed number of sets; `sets` is what this week asks for and is what
+   moizOS reads, so applyWeek() keeps it current. `own` marks sets you changed by hand, which the weekly plan then leaves alone. */
+const PLAN_ID="ppl12-2026-12-28",START=new Date(2026,11,28).getTime(),WEEKS=12,BACKUP="bruvlifts.backup."+PLAN_ID;
 function planRoutines(){
-  const R=(name,days,items)=>({id:uid(),name,days,ramp:RAMP_END,items:items.map(([ex,sets,reps])=>({ex,sets,reps}))});
+  const R=(name,day,items)=>({id:uid(),name,days:[day],prog:PLAN_ID,items:items.map(([ex,full,min,reps])=>({ex,sets:full,full,min,reps}))});
   return [
-    R("Upper A",[1],[["bench",3,10],["row",3,12],["incdb",3,12],["lateral",3,20],["dbcurl",3,15],["pushdown",3,15]]),
-    R("Lower A",[2],[["squat",3,10],["rdl",3,10],["legext",3,15],["calf",3,15],["plank",3,45]]),
-    R("Upper B",[4],[["ohp",3,10],["pullup",3,10],["csrow",3,12],["lateral",3,20],["rearfly",3,20],["hammer",3,15],["ohext",3,15]]),
-    R("Lower B",[5],[["deadlift",3,6],["legpress",3,12],["legcurl",3,15],["calf",3,15],["kneeraise",3,15]])];
+    R("Push A",1,[["incdb",3,6,10],["chestpress",3,8,12],["mshoulder",2,8,12],["lowfly",2,12,15],["cablelat1",4,12,20],["ohext",3,10,15],["pushdown",2,12,15]]),
+    R("Pull A",2,[["wpullup",3,5,8],["csrow",3,8,12],["ngpulldown",3,10,12],["revpec",3,12,20],["inclinecurl",3,8,12],["hammer",3,10,15],["cablerevcurl",2,12,15]]),
+    R("Legs A",3,[["legpress",3,8,12],["bulgarian",3,8,12],["legext",3,12,15],["seatedham",3,10,15],["calfpress",4,10,15],["deadbug",3,8,12]]),
+    R("Push B",4,[["mshoulder",3,8,12],["incmachine",3,8,12],["dips",2,8,12],["cablelat",3,12,20],["mlateral",2,15,20],["pecdeck",2,12,15],["ohext",3,10,15],["sapushdown",2,12,15]]),
+    R("Pull B",5,[["pullup",3,8,12],["tbar",3,8,12],["samrow",2,10,12],["straightarm",2,12,15],["revpec",3,12,20],["preacher",3,8,12],["bayesian",2,10,15],["revcurl",2,12,15]]),
+    R("Legs B",6,[["seatedham",3,8,12],["mhipthrust",3,8,12],["revlunge",3,10,12],["legcurl",3,10,15],["seatedcalf",4,12,20],["pallof",3,10,15],["sideplank",2,30,45]])];
 }
-const setsOf=(r,i)=>r.ramp&&Date.now()<r.ramp?Math.min(2,i.sets):i.sets;
-function rampNote(r){if(!r.ramp)return "";const k=RAMP.find(x=>Date.now()<x[0]);return k?`<p class="mute">Easing back in: use about <b>${k[1]}</b> of your old weights${Date.now()<r.ramp?", 2 sets each":""}.</p>`:""}
-/* the 4-day split is the default. It replaces whatever was set, once; workouts stay and the old split can be brought back from Setup */
+const onPlan=()=>S.plan===PLAN_ID;
+const weekNo=(t=Date.now())=>t<START?0:Math.round((weekStart(t)-START)/(7*DAY))+1;
+const volOf=(w=weekNo())=>(S.vol||{})[w]||"";
+function weekSets(full){const w=Math.max(1,weekNo()),v=volOf(w);if(v==="less")return Math.max(1,Math.ceil(full/2));if(v==="full")return full;return Math.min(full,w===1?2:w<=3?3:full)}
+function applyWeek(){if(!onPlan())return;let ch=false;for(const r of S.routines)if(r.prog)for(const i of r.items)if(i.full&&!i.own){const n=weekSets(i.full);if(i.sets!==n){i.sets=n;ch=true}}if(ch)save()}
+const leftIn=(w=weekNo())=>w<=1?"about 3 reps":w===2||w===6?"2 to 3 reps":"about 2 reps";
+function weekText(){
+  const w=weekNo(),v=volOf(w);if(!w)return "Starts Monday 28 December. The first week is light: 2 sets of each exercise.";
+  if(w>WEEKS)return "All 12 weeks done. Look back at what changed, then keep going or set up something new.";
+  const a=v==="less"?"Lighter week, about half the sets.":v==="full"?"Full sets, your choice.":w===1?"2 sets of each exercise at most.":w<=3?"3 sets of each exercise at most.":w===6?"Halfway. If tiredness is building up, take a lighter week.":w===12?"Last week. See how far you've come.":"Full sets. If you're not recovering, take a lighter week.";
+  return `${a} Stop each set with ${leftIn(w)} left.`;
+}
+const setsOf=(r,i)=>i.sets;
+const rng=i=>i.min&&i.min<i.reps?`${i.min}–${i.reps}`:`${i.reps}`;
+const unitOf=e=>(isTime(e)?"seconds":"reps")+(e&&SIDE[e.id]?" per "+SIDE[e.id]:"");
+/* Swaps the plan in once. The complete old save is copied first; if the phone can't hold that copy, nothing is changed. */
 function usePlan(){
-  for(const [id,name,muscle,eq] of EX0)if(!S.ex.some(e=>e.id===id))S.ex.push({id,name,muscle,eq});
-  if(S.workouts.length)S.oldRoutines=S.routines;S.routines=planRoutines();S.plan=PLAN_ID;S.planAt=Date.now();save();
+  try{if(!localStorage.getItem(BACKUP))localStorage.setItem(BACKUP,JSON.stringify({app:"bruvlifts",exported:new Date().toISOString(),state:S}))}catch(e){toast("Not enough space to back up, so your plan wasn't changed.");return false}
+  for(const [id,name,muscle,eq] of EX0){const e=S.ex.find(e=>e.id===id);if(!e)S.ex.push({id,name,muscle,eq});else if(RENAMED[id]&&e.name===RENAMED[id][0])e.name=name}
+  S.oldRoutines=S.routines;S.routines=planRoutines();S.plan=PLAN_ID;S.planAt=START;delete S.planSkip;applyWeek();save();return true;
 }
 function defaults(){return {v:VERSION,created:Date.now(),name:"",unit:"kg",rest:90,sound:true,awake:true,ex:EX0.map(([id,name,muscle,eq])=>({id,name,muscle,eq})),routines:defRoutines(),workouts:[],active:null,last:{},trophies:{},bw:[],smart:true}}
 function load(){
@@ -435,7 +460,7 @@ const fw=kg=>{const v=toD(kg);return String(S.unit==="kg"?Math.round(v*100)/100:
 const fe=kg=>{const v=toD(kg);return String(S.unit==="kg"?Math.round(v*2)/2:Math.round(v))};
 const stepD=()=>S.unit==="kg"?2.5:5;
 const e1=(w,r)=>r<=0?0:r===1?w:w*(1+r/30);
-const isTime=e=>e&&e.id==="plank";
+const isTime=e=>!!e&&(e.id==="plank"||e.id==="sideplank");
 const setTxt=(e,s)=>isTime(e)?`${s.w>0?"+"+fw(s.w)+" "+S.unit+", ":""}${s.r} s`:isBW(e)?`${s.w>0?"BW+"+fw(s.w):"BW"} × ${s.r}`:`${fw(s.w)} × ${s.r}`;
 const num=n=>Math.round(n).toLocaleString("en-GB");
 const kfmt=v=>v>=10000?(v/1000).toFixed(1)+"k":num(v);
@@ -455,6 +480,7 @@ const abbr=n=>n.split(/[\s&+/]+/).filter(w=>w.length>1).map(w=>w[0]).join("").sl
 
 /* ============ schedule + streaks ============ */
 const schedFor=dow=>S.routines.find(r=>(r.days||[]).includes(dow));
+const planFrom=()=>onPlan()?START:0;
 const hasSchedule=()=>S.routines.some(r=>(r.days||[]).length);
 const trainedDays=()=>new Set(S.workouts.map(w=>day0(w.start)));
 function nextSched(fromTs){for(let i=1;i<=7;i++){const d=addDays(fromTs,i),r=schedFor(new Date(d).getDay());if(r)return {r,d}}return null}
@@ -462,7 +488,7 @@ function nextSched(fromTs){for(let i=1;i<=7;i++){const d=addDays(fromTs,i),r=sch
 function streaks(){
   if(!S.workouts.length)return {cur:0,best:0};
   const T=trainedDays(),today=day0(Date.now()),sched=hasSchedule();let d=day0(S.workouts[0].start),run=0,best=0,gap=0;
-  while(d<=today){const did=T.has(d),planned=sched?!!schedFor(new Date(d).getDay()):false;
+  while(d<=today){const did=T.has(d),planned=sched&&d>=planFrom()?!!schedFor(new Date(d).getDay()):false;
     if(did){run++;gap=0;best=Math.max(best,run)}else if(d!==today){if(sched?planned:++gap>2)run=0}
     d=addDays(d,1)}
   return {cur:run,best};
@@ -586,6 +612,7 @@ const roll=(x,dir)=>mo(x,[{transform:`translateY(${dir*36}px)`,opacity:.1,filter
 let TAB="lift";
 function go(t){TAB=t;render();scrollTo(0,0);enter()}
 function render(){
+  applyWeek();
   $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===TAB));
   $("#tabLift").classList.toggle("live",!!S.active);$("#tabLiftL").textContent=S.active?"Workout":"Today";
   const wk=!!(S.active&&TAB==="lift");document.body.classList.toggle("working",wk);document.body.classList.toggle("docked",TAB==="lift"&&!wk&&!!heroCard().r);
@@ -596,17 +623,16 @@ function render(){
 const big=v=>{const n=String(v).length;return n>4?"s":n>3?"m":""};
 const setU=(e,s)=>isBW(e)?setTxt(e,s):`${fw(s.w)} ${S.unit} × ${s.r}`;
 
-const RAMP_DONE=RAMP[RAMP.length-1][0];
 function estMin(r){return Math.max(5,Math.round(r.items.reduce((a,i)=>{const e=ex(i.ex);return e?a+setsOf(r,i)*(restFor(e)+40):a},0)/300)*5)}
 function sideTxt(kg){const bar=PLB||(S.unit==="kg"?20:45),tot=toD(kg);if(tot<bar)return S.unit+", lighter than the bar";const {out}=loadOut(tot,bar);return out.length?`${S.unit}, ${out.join(" + ")} each side`:S.unit+", just the bar"}
 
 /* ---- today ---- */
 function heroCard(){
-  const now=Date.now(),dow=new Date().getDay(),done=trainedDays().has(day0(now)),today=schedFor(dow),nx=nextSched(day0(now));
+  const now=Date.now(),dow=new Date().getDay(),done=trainedDays().has(day0(now)),early=now<planFrom(),today=early?null:schedFor(dow),nx=early?{r:schedFor(1)||S.routines[0],d:START}:nextSched(day0(now));
   const next=nx?`Next is <b>${esc(nx.r.name)}</b>, ${new Date(nx.d).getDay()===(dow+1)%7?"tomorrow":DOW[new Date(nx.d).getDay()]}`:"";
   const wrap=(title,meta,w)=>`<section class="stage"><div class="slot" data-heat="${w?w.id:"d"+day0(now)}" data-p="${w?share(w):0}"></div><h1 class="d">${title}</h1><p class="meta1">${meta}</p></section>`;
   if(done){const w=[...S.workouts].reverse().find(x=>day0(x.start)===day0(now));return {html:wrap("Done",`<b>${esc(w.name)}</b>, ${wSets(w)} sets in ${dur(w.end-w.start)}.<br>${next}`,w),r:null}}
-  if(hasSchedule()&&!today)return {html:wrap("Rest",next),r:null};
+  if(hasSchedule()&&!today)return {html:wrap(early?"Rest":"Recovery",early?next:`A walk or some stretching if you feel like it. ${next}`),r:null};
   const r=today||upNext();if(!r)return {html:wrap("Freestyle","Add exercises as you go"),r:null};
   return {html:wrap(esc(r.name),`${r.items.length} exercises, ${rSets(r)} sets, about ${estMin(r)} min`),r};
 }
@@ -614,7 +640,8 @@ function vHome(){
   const h=heroCard(),wk=weekDays(),bw=S.bw.at(-1);
   return `<div class="week">${wk.map(d=>`<div class="wd ${d.on?"done":d.r?(d.past?"miss":""):"rest"}${d.today?" today":""}" aria-label="${DOW[d.dow]}: ${d.on?"done":d.r?esc(d.r.name)+(d.past?", missed":""):"rest"}"><b>${DOW3[d.dow]}</b></div>`).join("")}</div>
   ${h.html}
-  ${h.r?`<section class="card"><ol class="plan">${h.r.items.map(i=>{const e=ex(i.ex);if(!e)return "";const ls=lastSession(i.ex);return `<li><button data-act="exDetail" data-id="${e.id}"><span class="nm">${esc(e.name)}<small>${ls?"Last time "+esc(setU(e,ls.it.sets.find(isWork)||ls.it.sets[0])):"Not logged yet"}</small></span><span class="sr">${setsOf(h.r,i)} × ${i.reps}${i.ex==="plank"?" s":""}</span></button></li>`}).join("")}</ol>${rampNote(h.r)}</section>`:""}
+  ${h.r?`<section class="card"><ol class="plan">${h.r.items.map(i=>{const e=ex(i.ex);if(!e)return "";const ls=lastSession(i.ex);return `<li><button data-act="exDetail" data-id="${e.id}"><span class="nm">${esc(e.name)}<small>${ls?"Last time "+esc(setU(e,ls.it.sets.find(isWork)||ls.it.sets[0])):"Not logged yet"}</small></span><span class="sr">${setsOf(h.r,i)} × ${rng(i)}${isTime(e)?" s":""}</span></button></li>`}).join("")}</ol></section>`:""}
+  ${onPlan()?`<button class="line" data-act="prog"><span><b>${weekNo()<1?"Your 12 weeks":weekNo()>WEEKS?"Programme finished":`Week ${weekNo()} of ${WEEKS}`}</b><small>${weekText()}</small></span><em>${weekNo()>=WEEKS?"Review":"Adjust"}</em></button>`:""}
   <button class="line" data-act="bwLog"><span><b>${bw?fw(bw.kg)+" "+S.unit:"Bodyweight"}</b><small>${bw?"Weighed "+ago(bw.at):"No weigh-ins yet"}</small></span><em>Log weight</em></button>
   <button class="link" data-act="swap">Do a different session</button>
   ${h.r?`<div class="dock"><button class="big" data-act="start" data-id="${h.r.id}">Start<span>${esc(h.r.name)}</span></button></div>`:""}`;
@@ -626,13 +653,30 @@ function initDraft(exId,target){
   if(ls){const s=ls.it.sets[0];return {w:s.w,r:s.r}}
   if(S.last[exId])return {...S.last[exId]};
   const kg={bb:20,db:10,machine:20,cable:15,bw:0},lb={bb:45,db:20,machine:40,cable:30,bw:0};
-  return {w:fromD((S.unit==="kg"?kg:lb)[e?.eq]??10),r:target?.reps||8};
+  return {w:fromD((S.unit==="kg"?kg:lb)[e?.eq]??10),r:target?.min||target?.reps||8};
 }
 const mkItem=(exId,target)=>({ex:exId,target:target||null,sets:[],d:initDraft(exId,target)});
+/* the smallest jump you can make on this exercise; set it from the exercise's ⋯ menu */
+const stepOf=e=>S.unit==="kg"&&e&&e.step?e.step:stepD();
+/* double progression: only when every set you were meant to do reached the top of the range, at one weight, short of failure */
 function suggest(it){
-  const e=ex(it.ex);if(!it.target||isBW(e)||nWork(it))return null;const ls=lastSession(it.ex);if(!ls)return null;
-  const ss=ls.it.sets,w0=ss[0].w;if(ss.length<it.target.sets||!ss.every(s=>s.w===w0)||Math.min(...ss.map(s=>s.r))<it.target.reps)return null;
-  const nw=fromD(Math.round((toD(w0)+stepD())*100)/100);return it.d.w<nw?nw:null;
+  const e=ex(it.ex);if(!it.target||isTime(e)||e?.muscle==="Core"&&isBW(e)||nWork(it))return null;const ls=lastSession(it.ex);if(!ls)return null;
+  const ss=ls.it.sets,w0=ss[0].w;if(ss.length<(ls.it.target?.sets||it.target.sets)||!ss.every(s=>s.w===w0)||ss.some(s=>s.t==="f"||s.rpe>=10)||Math.min(...ss.map(s=>s.r))<it.target.reps)return null;
+  const nw=fromD(Math.round((toD(w0)+stepOf(e))*100)/100);return it.d.w<nw-1e-6?nw:null;
+}
+function nextMove(it){
+  const e=ex(it.ex),t=it.target,ls=lastSession(it.ex);if(!t)return "";const u=isTime(e)?" s":" reps";
+  if(!ls)return `Pick a weight that leaves you ${leftIn()} short of failure`.replace("Pick a weight that",isBW(e)&&!it.d.w?"Go to a point that":"Pick a weight that");
+  const ss=ls.it.sets,w=Math.max(...ss.map(s=>s.w)),top=ss.filter(s=>s.w===w),lo=Math.min(...top.map(s=>s.r)),at=isBW(e)?(w>0?`Stay at +${fw(w)} ${S.unit}`:"Bodyweight again"):`Stay at ${fw(w)} ${S.unit}`;
+  if(suggest(it)!=null)return `Go up by ${fw(fromD(stepOf(e)))} ${S.unit}, if your form was clean`;
+  return lo>=t.reps?`${at}, keep every set at ${t.reps}${u}`:lo<(t.min||0)?`${at}, get every set to ${t.min}${u}`:`${at}, aim for ${lo+(isTime(e)?5:1)}${u} on your weakest set`;
+}
+function bestTxt(e){const b=scan().best[e.id];if(!b)return "None yet";return isBW(e)?(b.w>0?`+${fw(b.w)} ${S.unit} × ${b.wR}`:`${b.r}${isTime(e)?" s":" reps"}`):`${fw(b.w)} ${S.unit} × ${b.wR}`}
+function facts(it,e,ls){
+  const t=it.target,rows=[];if(t)rows.push(["Target",`${rng(t)} ${unitOf(e)}`]);
+  if(ls)rows.push(["Last time",ls.it.sets.every(s=>s.w===ls.it.sets[0].w)?`${isBW(e)?(ls.it.sets[0].w>0?"+"+fw(ls.it.sets[0].w)+" "+S.unit:"Bodyweight"):fw(ls.it.sets[0].w)+" "+S.unit}: ${ls.it.sets.map(s=>s.r).join(", ")}${isTime(e)?" s":""}`:ls.it.sets.map(s=>setTxt(e,s)).join(", ")]);
+  rows.push(["Best",bestTxt(e)]);if(t)rows.push(["Next",nextMove(it)]);rows.push(["Rest",mmss(restFor(e)*1000)]);
+  return `<dl class="facts">${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
 }
 const itemDone=it=>it.target?nWork(it)>=it.target.sets:nWork(it)>0;
 const allDone=()=>S.active.items.length&&S.active.items.every(itemDone);
@@ -648,19 +692,20 @@ function vWorkout(){
 }
 const planned=A=>A.items.reduce((a,it)=>a+Math.max(it.target?it.target.sets:0,nWork(it)),0);
 const draftTxt=it=>setU(ex(it.ex),{w:it.d.w,r:it.d.r});
-const easing=()=>{const r=S.active?.routine&&S.routines.find(x=>x.id===S.active.routine);return !!(r&&r.ramp&&Date.now()<RAMP_DONE)};
 function vItemOpen(it,i,flags){
-  const e=ex(it.ex)||{name:"Deleted exercise",muscle:"",eq:"bb"},bw=isBW(e),ls=lastSession(it.ex),sg=easing()?null:suggest(it),t=it.target,wu=warmups(it),n=nWork(it);
+  const e=ex(it.ex)||{name:"Deleted exercise",muscle:"",eq:"bb"},bw=isBW(e),ls=lastSession(it.ex),sg=suggest(it),t=it.target,wu=warmups(it),n=nWork(it);
   const prev=ls?ls.it.sets.filter(isWork):[],was=k=>prev[k]?setTxt(e,prev[k]):"";let wi=0;
   const logged=it.sets.map((s,j)=>{const w=isWork(s),k=w?wi++:-1;return `<li><button class="rw${w?"":" wu"}" data-act="editSet" data-i="${i}" data-j="${j}" aria-label="Edit set"><span class="n">${s.t?`<i class="ty ${s.t}">${s.t.toUpperCase()}</i>`:k+1}</span><span class="v">${setTxt(e,s)}${s.rpe?` <small>RPE ${s.rpe}</small>`:""}</span><span class="l">${flags.has(s)?`<span class="prb">PR</span>`:""}${w?was(k):"Warm-up"}</span></button></li>`}).join("");
-  const todo=t?Array.from({length:Math.max(0,t.sets-n)},(_,k)=>`<li><div class="rw todo${k?"":" now"}"><span class="n">${n+k+1}</span><span class="v">${k?"":"Up now, "}${t.reps} ${it.ex==="plank"?"seconds":"reps"}</span><span class="l">${was(n+k)}</span></div></li>`).join(""):"";
+  const todo=t?Array.from({length:Math.max(0,t.sets-n)},(_,k)=>`<li><div class="rw todo${k?"":" now"}"><span class="n">${n+k+1}</span><span class="v">${k?"":"Up now, "}${rng(t)} ${unitOf(e)}</span><span class="l">${was(n+k)}</span></div></li>`).join(""):"";
   return `<article class="card ex open" id="ex${i}">
-    <header><div><h3 class="d">${esc(e.name)}</h3><p class="sub">${t?(n<t.sets?`Set ${n+1} of ${t.sets}`:`${n} sets done`)+", ":""}${it.ease?`${Math.round(it.ease.p*100)}% of your old ${fw(it.ease.w)}`:ls?`last time ${esc(setU(e,prev[n]||prev.at(-1)||ls.it.sets[0]))}`:"first time, so start light"}</p></div><button class="icon" data-act="exMenu" data-i="${i}" aria-label="Exercise options">⋯</button></header>
+    <header><div><h3 class="d">${esc(e.name)}</h3><p class="sub">${t?(n<t.sets?`Set ${n+1} of ${t.sets}`:`${n} sets done`)+", ":""}${ls?`last time ${esc(setU(e,prev[n]||prev.at(-1)||ls.it.sets[0]))}`:"first time, so start light"}</p></div><button class="icon" data-act="exMenu" data-i="${i}" aria-label="Exercise options">⋯</button></header>
     ${e.note?`<p class="note">${esc(e.note)}</p>`:""}
-    ${sg?`<button class="nudge" data-act="sug" data-i="${i}" data-w="${sg}"><span>You hit every rep last time.</span><b>Use ${fw(sg)} ${S.unit}</b></button>`:""}
-    <div class="steppers">${stepRow("w"+i,fw(it.d.w),bw?`added ${S.unit}`:e.eq==="bb"?sideTxt(it.d.w):S.unit,"w",`data-draft="w" data-i="${i}"`,e.eq==="bb"?' id="side"':"")}${stepRow("r"+i,it.d.r,isTime(e)?"seconds":"reps",isTime(e)?"s":"r",`data-draft="r" data-i="${i}"`)}</div>
+    ${sg?`<button class="nudge" data-act="sug" data-i="${i}" data-w="${sg}"><span>Every set reached ${t.reps} last time. If your form was clean, go up.</span><b>Use ${fw(sg)} ${S.unit}</b></button>`:""}
+    <div class="steppers">${stepRow("w"+i,fw(it.d.w),bw?`${S.unit} added to bodyweight`:e.eq==="bb"?sideTxt(it.d.w):e.eq==="db"?`${S.unit} per dumbbell`:S.unit,"w",`data-draft="w" data-i="${i}"`,e.eq==="bb"?' id="side"':"")}${stepRow("r"+i,it.d.r,unitOf(e),isTime(e)?"s":"r",`data-draft="r" data-i="${i}"`)}</div>
+    ${facts(it,e,ls)}
     ${logged||todo?`<div><div class="rowb"><span class="eyebrow">Sets</span>${prev.length?`<span class="mute">Last time</span>`:""}</div><ol class="sets">${logged}${todo}</ol></div>`:""}
     ${wu?`<div class="warm"><div><span class="eyebrow">Warm-up</span><p>${wu.map(([w,r])=>`${w} × ${r}`).join(", ")}</p></div><button class="btn sm" data-act="logWarm" data-i="${i}">Log all</button></div>`:""}
+    ${wu?"":`<button class="link" style="justify-self:start;padding:4px 0" data-act="warmSet" data-i="${i}">Log ${esc(draftTxt(it))} as a warm-up</button>`}
     ${CUES[e.id]?`<details class="cue"><summary>Form tip</summary><p>${esc(CUES[e.id])}</p></details>`:""}
   </article>`;
 }
@@ -670,17 +715,9 @@ function vItemShut(it,i){
 }
 const stepRow=(id,val,label,kind,attrs="",extra="")=>`<div class="sp"><button type="button" data-step="${kind}" data-dir="-1" data-for="${id}" aria-label="Less">−</button><label class="mid"><input id="${id}" class="${big(val)}" ${attrs} inputmode="${kind==="r"||kind==="s"?"numeric":"decimal"}" value="${val}" autocomplete="off" enterkeyhint="done"><span${extra}>${label}</span></label><button type="button" data-step="${kind}" data-dir="1" data-for="${id}" aria-label="More">+</button></div>`;
 
-/* comeback weeks: prefill a share of the heaviest working weight from the last session before the plan was loaded */
-function easeIn(it,r){
-  const e=ex(it.ex);if(!r?.ramp||!S.planAt||Date.now()>=RAMP_DONE||isBW(e))return it;
-  const w=S.workouts.filter(w=>w.start<S.planAt&&w.items.some(x=>x.ex===it.ex&&nWork(x))).pop();if(!w)return it;
-  const top=Math.max(...w.items.find(x=>x.ex===it.ex).sets.filter(isWork).map(s=>s.w)),p=[.65,.775,.875][RAMP.findIndex(x=>Date.now()<x[0])],st=stepD(),v=Math.round(toD(top)*p/st)*st;
-  if(top>0){it.d.w=fromD(Math.max(e.eq==="bb"?(S.unit==="kg"?20:45):st,v));it.d.r=it.target.reps;it.ease={p,w:top}}
-  return it;
-}
 function startWorkout(rid){
   const r=S.routines.find(x=>x.id===rid);
-  S.active={id:uid(),name:r?r.name:"Freestyle",routine:r?r.id:null,start:Date.now(),items:(r?r.items:[]).filter(i=>ex(i.ex)).map(i=>easeIn(mkItem(i.ex,{sets:setsOf(r,i),reps:i.reps}),r)),cur:0,restEnd:0};
+  S.active={id:uid(),name:r?r.name:"Freestyle",routine:r?r.id:null,start:Date.now(),items:(r?r.items:[]).filter(i=>ex(i.ex)).map(i=>mkItem(i.ex,{sets:setsOf(r,i),min:i.min,reps:i.reps})),cur:0,restEnd:0};
   save();TAB="lift";render();scrollTo(0,0);wake();enter();wave(.8);
 }
 function logSet(i,type){
@@ -688,7 +725,7 @@ function logSet(i,type){
   const d=it.d;if(!(d.r>0)){toast("Reps first.");return}
   const before=scan().best[it.ex],prev={...(before||{})},ls=lastSession(it.ex),k=nWork(it),was={e:A.restEnd,d:A.restDur,done:A.restDone,cur:A.cur};
   const s={w:Math.max(0,d.w),r:Math.round(d.r),at:Date.now()};if(type)s.t=type;it.sets.push(s);if(isWork(s)){S.last[it.ex]={w:s.w,r:s.r};}
-  const rs=type==="w"?45:restFor(e);A.restEnd=Date.now()+rs*1000;A.restDur=rs;A.restDone=false;
+  const rs=type==="w"?60:restFor(e);A.restEnd=Date.now()+rs*1000;A.restDur=rs;A.restDone=false;
   let moved=false;
   if(it.target&&nWork(it)===it.target.sets){const nx=A.items.findIndex((x,j)=>j!==i&&!itemDone(x));if(nx>=0){A.cur=nx;moved=true}}
   save();const f=scan().flags.get(s);
@@ -842,11 +879,11 @@ function vYou(){
   return `<h1 class="page d">Setup</h1>
   <section class="card"><div class="rowb"><span class="eyebrow">Your week</span><button class="btn sm" data-act="newR">+ New</button></div>
     <div class="rlist">${sorted.map(r=>`<button class="ritem" data-act="editR" data-id="${r.id}"><span class="dy${(r.days||[]).length?"":" none"}">${daysLabel(r)}</span><div><b>${esc(r.name)}</b><small>${r.items.map(x=>esc(ex(x.ex)?.name||"?")).join(", ")||"Empty"}</small></div><span class="dim">›</span></button>`).join("")||`<p class="empty">No routines yet. Make one with New.</p>`}</div>
-    <p class="mute" style="font-size:13px">Days with nothing on them are rest days. Tap a routine to change its exercises or days.</p>${S.plan===PLAN_ID?(S.oldRoutines?`<button class="link" data-act="planBack">Bring back my old split</button>`:""):`<button class="btn sm" data-act="planLoad">Load the 4-day upper/lower plan</button>`}</section>
+    <p class="mute" style="font-size:13px">Days with nothing on them are rest days. Tap a routine to change its exercises or days.</p>${onPlan()?`${S.oldRoutines?`<button class="link" data-act="planBack">Bring back my old split</button>`:""}${localStorage.getItem(BACKUP)?`<button class="link" data-act="oldExport">Save the backup from before this plan</button>`:""}`:`<button class="btn sm" data-act="planLoad">Load the 12-week push/pull/legs plan</button>`}</section>
   <section class="card list"><span class="eyebrow" style="margin-bottom:8px">Settings</span>
     <div class="set"><span>Units</span><div class="seg">${["kg","lb"].map(u=>`<button class="${S.unit===u?"on":""}" data-act="unit" data-v="${u}">${u}</button>`).join("")}</div></div>
     <div class="set"><span>Rest timer</span><div class="seg">${[60,90,120,180].map(v=>`<button class="${S.rest===v?"on":""}" data-act="rest" data-v="${v}">${v<120?v+"s":v/60+"m"}</button>`).join("")}</div></div>
-    <div class="set"><span>Smart rest<small class="dim" style="display:block;font-size:12px;font-weight:500">Big lifts get at least 2:30, small ones 1:15</small></span><button class="tog${S.smart?" on":""}" data-act="tog" data-k="smart" aria-label="Smart rest" aria-pressed="${S.smart}"></button></div>
+    <div class="set"><span>Smart rest<small class="dim" style="display:block;font-size:12px;font-weight:500">2:30 for heavy lifts, 2:00 other big ones, 1:30 small ones, 1:15 side and rear delts, 1:00 core</small></span><button class="tog${S.smart?" on":""}" data-act="tog" data-k="smart" aria-label="Smart rest" aria-pressed="${S.smart}"></button></div>
     <div class="set"><span>Sounds</span><button class="tog${S.sound?" on":""}" data-act="tog" data-k="sound" aria-label="Sounds" aria-pressed="${S.sound}"></button></div>
     <div class="set"><span>Keep screen on mid-workout</span><button class="tog${S.awake?" on":""}" data-act="tog" data-k="awake" aria-label="Keep screen on" aria-pressed="${S.awake}"></button></div>
     <div class="set"><span>Exercise library <span class="dim">· ${S.ex.length}</span></span><button class="btn sm" data-act="lib">Open</button></div>
@@ -867,7 +904,7 @@ function drawR(){
     <div class="field"><span>Days</span><div class="days7">${WEEK.map(d=>{const o=owner(d);return `<button class="${RD.days.includes(d)?"on":o?"taken":""}" data-act="rDay" data-v="${d}" title="${o?"Currently "+esc(o.name):""}">${DOW3[d].slice(0,2)}</button>`}).join("")}</div></div>
     <div class="field"><span>Exercises</span><ol class="redit">${RD.items.map((it,i)=>`<li><div class="top2"><b>${esc(ex(it.ex)?.name||"?")}</b><div style="display:flex;gap:6px"><button class="sq" data-act="rMove" data-i="${i}" data-v="-1" aria-label="Move up">↑</button><button class="sq" data-act="rMove" data-i="${i}" data-v="1" aria-label="Move down">↓</button><button class="sq" data-act="rDel" data-i="${i}" aria-label="Remove">✕</button></div></div>
       <div class="ctl"><label>Sets<span class="mini"><button data-act="rNum" data-i="${i}" data-k="sets" data-v="-1">−</button><b>${it.sets}</b><button data-act="rNum" data-i="${i}" data-k="sets" data-v="1">+</button></span></label>
-      <label>Reps<span class="mini"><button data-act="rNum" data-i="${i}" data-k="reps" data-v="-1">−</button><b>${it.reps}</b><button data-act="rNum" data-i="${i}" data-k="reps" data-v="1">+</button></span></label></div></li>`).join("")}</ol></div>
+      <label>${isTime(ex(it.ex))?"Secs":"Reps"}<span class="mini"><button data-act="rNum" data-i="${i}" data-k="reps" data-v="-1">−</button><b style="min-width:52px">${rng(it)}</b><button data-act="rNum" data-i="${i}" data-k="reps" data-v="1">+</button></span></label></div></li>`).join("")}</ol></div>
     <button class="btn wide" data-act="rAdd">+ Add exercise</button>
     <button class="btn pri wide" data-act="rSave">Save</button>
     ${RD.isNew?"":`<button class="link danger" data-act="rRemove">Delete this routine</button>`}`);
@@ -918,6 +955,8 @@ const ACT={
     <button class="exi" data-act="exDetail" data-id="${id}"><span>History, rep maxes & form tip</span><small>›</small></button>
     <button class="exi" data-act="noteEx" data-id="${id}"><span>${e?.note?"Edit note":"Add a note (seat, grip…)"}</span><small>›</small></button>
     ${e&&e.eq==="bb"?`<button class="exi" data-act="plates" data-i="${i}"><span>Plate calculator</span><small>›</small></button>`:""}
+    <div class="set"><span>Rest</span><span class="mini"><button data-act="exRest" data-i="${i}" data-v="-15" aria-label="Less rest">−</button><b style="min-width:52px">${mmss(restFor(e)*1000)}</b><button data-act="exRest" data-i="${i}" data-v="15" aria-label="More rest">+</button></span></div>
+    ${S.unit==="kg"?`<div class="set"><span>Smallest weight jump</span><div class="seg">${[1,1.25,2,2.5,5].map(v=>`<button class="${stepOf(e)===v?"on":""}" data-act="exStep" data-i="${i}" data-v="${v}">${v}</button>`).join("")}</div></div>`:""}
     <div class="row2"><button class="btn sm" data-act="exMove" data-i="${i}" data-v="-1">↑ Move up</button><button class="btn sm" data-act="exMove" data-i="${i}" data-v="1">↓ Move down</button></div><button class="btn sm red wide" data-act="exRemove" data-i="${i}">Remove from workout</button>`)},
   exMove:b=>{const A=S.active,i=+b.dataset.i,j=i+ +b.dataset.v;if(j<0||j>=A.items.length)return closeSheet();[A.items[i],A.items[j]]=[A.items[j],A.items[i]];if(A.cur===i)A.cur=j;else if(A.cur===j)A.cur=i;save();closeSheet();render()},
   exRemove:async b=>{const A=S.active,i=+b.dataset.i;if(A.items[i].sets.length&&!(await ask("Remove it and its logged sets?","Remove")))return;A.items.splice(i,1);A.cur=Math.min(A.cur,Math.max(0,A.items.length-1));save();closeSheet();render()},
@@ -947,17 +986,17 @@ const ACT={
   swap:()=>sheet(`<h2 class="d t2">Pick a session</h2><div class="exl">${S.routines.map(r=>`<button class="exi" data-act="startFrom" data-id="${r.id}"><span>${esc(r.name)}</span><small>${rSets(r)} sets</small></button>`).join("")}<button class="exi" data-act="startFrom" data-id=""><span>Freestyle</span><small>add as you go</small></button></div>`),
   startFrom:b=>{closeSheet();startWorkout(b.dataset.id)},
   pseg:b=>{PSEG=b.dataset.v;render()},
-  planLoad:()=>{usePlan();render();scrollTo(0,0);toast("Plan loaded")},
-  planBack:async()=>{if(!(await ask("Bring back your old split? The 4-day plan goes away. Workouts stay.","Bring it back",false)))return;S.routines=S.oldRoutines;delete S.oldRoutines;delete S.plan;S.planSkip=PLAN_ID;save();closeSheet();render();toast("Old split restored")},
+  planLoad:()=>{if(!usePlan())return;render();scrollTo(0,0);toast("Plan loaded")},
+  planBack:async()=>{if(!(await ask("Bring back your old split? The 12-week plan goes away. Workouts stay.","Bring it back",false)))return;S.routines=S.oldRoutines;delete S.oldRoutines;delete S.plan;S.planAt=day0(Date.now());S.planSkip=PLAN_ID;save();closeSheet();render();toast("Old split restored")},
   editR:b=>{const r=S.routines.find(x=>x.id===b.dataset.id);RD=JSON.parse(JSON.stringify(r));RD.days=RD.days||[];drawR()},
   rDay:b=>{keepRName();const d=+b.dataset.v;RD.days=RD.days.includes(d)?RD.days.filter(x=>x!==d):[...RD.days,d];drawR()},
   rMove:b=>{keepRName();const i=+b.dataset.i,j=i+ +b.dataset.v;if(j<0||j>=RD.items.length)return;[RD.items[i],RD.items[j]]=[RD.items[j],RD.items[i]];drawR()},
   rDel:b=>{keepRName();RD.items.splice(+b.dataset.i,1);drawR()},
-  rNum:b=>{keepRName();const it=RD.items[+b.dataset.i],k=b.dataset.k;it[k]=Math.min(k==="sets"?10:50,Math.max(1,it[k]+ +b.dataset.v));drawR()},
+  rNum:b=>{keepRName();const it=RD.items[+b.dataset.i],k=b.dataset.k;it[k]=Math.min(k==="sets"?10:120,Math.max(1,it[k]+ +b.dataset.v*(k==="reps"&&isTime(ex(it.ex))?5:1)));if(k==="sets"){it.own=true;it.full=it.sets}if(it.min>it.reps)it.min=it.reps;drawR()},
   rAdd:()=>{keepRName();picker("routine")},
   rSave:()=>{keepRName();const nm=RD.name.trim();if(!nm){toast("Give it a name.");return}
     for(const r of S.routines)if(r.id!==RD.id)r.days=(r.days||[]).filter(d=>!RD.days.includes(d)); // one routine per day
-    const r={id:RD.id,name:nm,days:RD.days,items:RD.items};if(RD.ramp)r.ramp=RD.ramp;const i=S.routines.findIndex(x=>x.id===r.id);if(i>=0)S.routines[i]=r;else S.routines.push(r);RD=null;save();closeSheet();render();toast("Routine saved")},
+    const r={id:RD.id,name:nm,days:RD.days,items:RD.items};if(RD.prog)r.prog=RD.prog;const i=S.routines.findIndex(x=>x.id===r.id);if(i>=0)S.routines[i]=r;else S.routines.push(r);RD=null;save();closeSheet();render();toast("Routine saved")},
   rRemove:async()=>{const id=RD.id,nm=RD.name;if(await ask(`Delete "${nm}"? Past workouts stay.`,"Delete")){S.routines=S.routines.filter(r=>r.id!==id);RD=null;save();render()}},
   pm:b=>{PM=b.dataset.v;$$("#pm .chip").forEach(c=>c.classList.toggle("on",c===b));drawPick()},
   pickEx:b=>addPicked(b.dataset.id),
@@ -982,7 +1021,7 @@ $$(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(TAB===b.dataset
 document.addEventListener("pointerdown",e=>{
   const b=e.target.closest("[data-step]");if(!b)return;e.preventDefault();
   const inp=document.getElementById(b.dataset.for),kind=b.dataset.step,dir=+b.dataset.dir;
-  const bump=()=>{let v=parseFloat(String(inp.value).replace(",","."))||0;v=kind==="w"?Math.round((v+dir*stepD())*100)/100:kind==="b"?Math.round((v+dir*.1)*10)/10:kind==="s"?Math.round(v)+dir*5:Math.round(v)+dir;v=Math.max(0,v);inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}))};
+  const bump=()=>{let v=parseFloat(String(inp.value).replace(",","."))||0;v=kind==="w"?Math.round((v+dir*(inp.dataset.draft?stepOf(ex(S.active.items[+inp.dataset.i]?.ex)):stepD()))*100)/100:kind==="b"?Math.round((v+dir*.1)*10)/10:kind==="s"?Math.round(v)+dir*5:Math.round(v)+dir;v=Math.max(0,v);inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}))};
   bump();haptic();roll(inp,dir);let rep=null;const hold=setTimeout(()=>rep=setInterval(bump,85),420);
   const stop=()=>{clearTimeout(hold);clearInterval(rep);removeEventListener("pointerup",stop);removeEventListener("pointercancel",stop);if(inp.dataset.draft)save()};
   addEventListener("pointerup",stop);addEventListener("pointercancel",stop);
@@ -1003,9 +1042,9 @@ document.addEventListener("focusout",e=>{const t=e.target;if(t.dataset&&t.datase
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".sp input,.wname"))e.target.blur()});
 
 /* backup */
-async function exportData(){
-  const data=JSON.stringify({app:"bruvlifts",exported:new Date().toISOString(),state:S});
-  const name=`bruv-lifts-${new Date().toISOString().slice(0,10)}.json`,file=new File([data],name,{type:"application/json"});
+async function exportData(old){
+  const data=old||JSON.stringify({app:"bruvlifts",exported:new Date().toISOString(),state:S});
+  const name=old?"lifts-before-12-week-plan.json":`bruv-lifts-${new Date().toISOString().slice(0,10)}.json`,file=new File([data],name,{type:"application/json"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Lifts backup"});toast("Backup sent");return}catch(err){if(err.name==="AbortError")return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Backup downloaded");
 }
@@ -1021,7 +1060,7 @@ $("#importFile").addEventListener("change",async e=>{
 /* ============ v3: the insane bits ============ */
 /* --- muscles --- */
 const MU={chest:"Chest",delts:"Shoulders",biceps:"Biceps",triceps:"Triceps",forearms:"Forearms",abs:"Abs",lats:"Lats",traps:"Traps",lowback:"Lower back",glutes:"Glutes",quads:"Quads",hams:"Hamstrings",calves:"Calves"};
-const MAP={csrow:"lats traps:.5 biceps:.5",kneeraise:"abs",plank:"abs",bench:"chest triceps:.5 delts:.5",incbench:"chest delts:.5 triceps:.5",dbbench:"chest triceps:.5 delts:.5",incdb:"chest delts:.5 triceps:.5",chestpress:"chest triceps:.5",fly:"chest",pecdeck:"chest",dips:"chest triceps",pushup:"chest triceps:.5",
+const MAP={mshoulder:"delts triceps:.5",lowfly:"chest delts:.5",cablelat1:"delts",incmachine:"chest delts:.5 triceps:.5",mlateral:"delts",sapushdown:"triceps",wpullup:"lats biceps:.5",ngpulldown:"lats biceps:.5",revpec:"delts traps:.5",cablerevcurl:"forearms biceps:.5",revcurl:"forearms biceps:.5",samrow:"lats traps:.5 biceps:.5",bayesian:"biceps",seatedham:"hams",calfpress:"calves",mhipthrust:"glutes hams:.5",revlunge:"quads glutes",deadbug:"abs",pallof:"abs",sideplank:"abs",csrow:"lats traps:.5 biceps:.5",kneeraise:"abs",plank:"abs",bench:"chest triceps:.5 delts:.5",incbench:"chest delts:.5 triceps:.5",dbbench:"chest triceps:.5 delts:.5",incdb:"chest delts:.5 triceps:.5",chestpress:"chest triceps:.5",fly:"chest",pecdeck:"chest",dips:"chest triceps",pushup:"chest triceps:.5",
   deadlift:"lowback glutes hams traps:.5 lats:.5",row:"lats traps:.5 biceps:.5",dbrow:"lats biceps:.5",pullup:"lats biceps:.5",chinup:"lats biceps",pulldown:"lats biceps:.5",cablerow:"lats traps:.5 biceps:.5",tbar:"lats traps:.5",straightarm:"lats",shrug:"traps",
   ohp:"delts triceps:.5",dbohp:"delts triceps:.5",arnold:"delts triceps:.5",lateral:"delts",cablelat:"delts",rearfly:"delts traps:.5",facepull:"delts traps:.5",
   curl:"biceps forearms:.5",dbcurl:"biceps",hammer:"biceps forearms:.5",preacher:"biceps",cablecurl:"biceps",inclinecurl:"biceps",pushdown:"triceps",ohext:"triceps",skull:"triceps",cgbench:"triceps chest:.5",
@@ -1077,9 +1116,9 @@ function recapCard(){
 }
 
 /* --- smart rest --- */
-const COMPOUND=new Set(["csrow","bench","incbench","dbbench","incdb","deadlift","row","pullup","chinup","tbar","ohp","dbohp","squat","frontsquat","rdl","legpress","hack","hipthrust","dips","cgbench","bulgarian"]);
-const ISO=new Set(["fly","pecdeck","lateral","cablelat","rearfly","facepull","legext","legcurl","calf","seatedcalf","abduct","shrug","straightarm"]);
-function restFor(e){if(!S.smart)return S.rest;if(COMPOUND.has(e.id))return Math.max(S.rest,150);if(ISO.has(e.id)||e.muscle==="Arms"||e.muscle==="Core")return Math.min(S.rest,75);return S.rest}
+const REST={150:"incdb chestpress wpullup csrow tbar legpress bench incbench dbbench deadlift row ohp squat frontsquat rdl hack hipthrust cgbench",120:"mshoulder incmachine dips pullup chinup ngpulldown pulldown cablerow samrow dbrow dbohp arnold bulgarian revlunge lunge goblet mhipthrust pushup",75:"lateral cablelat cablelat1 mlateral rearfly revpec facepull"},REST_BY={};
+for(const k in REST)for(const id of REST[k].split(" "))REST_BY[id]=+k;
+function restFor(e){if(e.rest)return e.rest;if(!S.smart)return S.rest;return REST_BY[e.id]||(e.muscle==="Core"?60:90)}
 
 /* --- warm-ups --- */
 function warmups(it){
@@ -1090,7 +1129,7 @@ function warmups(it){
 }
 
 /* --- form cues --- */
-const CUES={csrow:"Chest stays on the pad, pull elbows back, squeeze, slow on the way down.",kneeraise:"Curl your hips up, no swinging, lower slowly.",plank:"Straight line from head to heels, squeeze glutes, breathe.",bench:"Shoulder blades pinned back and down, feet planted, bar to lower chest, press up and slightly back.",incbench:"Bench at 30–45°. Elbows about 45°, touch the upper chest, no bouncing.",dbbench:"Lower until you feel the stretch, then press up and slightly in.",incdb:"Low incline, wrists stacked over elbows, deep stretch, squeeze at the top.",chestpress:"Handles level with mid-chest. Control the way back; don't let the stack touch.",fly:"Elbows soft and locked. Hug a tree, squeeze, slow on the way out.",pecdeck:"Chest up, elbows soft, one-second squeeze in the middle.",dips:"Lean forward for chest, upright for triceps. Shoulders just below elbows.",pushup:"One straight line from head to heels, elbows at 45°, chest touches first.",
+const CUES={mshoulder:"Back flat on the pad, press up without shrugging, lower to about ear height.",lowfly:"Cables from low, sweep up and in to chin height, squeeze the upper chest.",cablelat1:"Lead with the elbow, stop at shoulder height, slow on the way down. Both arms make one set.",incmachine:"Handles level with the upper chest, shoulder blades back, no bouncing.",mlateral:"Push with the elbows, not the hands. Pause at the top.",sapushdown:"Elbow pinned, lock out, slow return. Both arms make one set.",wpullup:"Full hang, chest up, no swinging. Enter only the weight you hang on, not your own.",ngpulldown:"Palms facing each other, elbows down to your sides, slow return.",revpec:"Chest on the pad, open wide with soft elbows, don't pinch hard.",cablerevcurl:"Palms down, elbows still, wrists straight.",revcurl:"Palms down, elbows still, wrists straight.",samrow:"Chest on the pad, elbow to your hip, don't twist. Both arms make one set.",bayesian:"Cable behind you, arm back, curl without moving the elbow. Both arms make one set.",seatedham:"Thigh pad tight, curl all the way under, slow return.",calfpress:"Knees soft, full stretch, pause, push through the big toe.",mhipthrust:"Only if you've been cleared for it and it's pain-free. Chin tucked, squeeze at the top, no arching.",revlunge:"Hold something steady, step back, push through the front heel. Both legs make one set.",deadbug:"Lower back stays pressed into the floor. Opposite arm and leg, slowly.",pallof:"Press straight out and don't let the cable turn you. Both sides make one set.",sideplank:"Elbow under shoulder, hips high, straight line. Both sides make one set.",csrow:"Chest stays on the pad, pull elbows back, squeeze, slow on the way down.",kneeraise:"Curl your hips up, no swinging, lower slowly.",plank:"Straight line from head to heels, squeeze glutes, breathe.",bench:"Shoulder blades pinned back and down, feet planted, bar to lower chest, press up and slightly back.",incbench:"Bench at 30–45°. Elbows about 45°, touch the upper chest, no bouncing.",dbbench:"Lower until you feel the stretch, then press up and slightly in.",incdb:"Low incline, wrists stacked over elbows, deep stretch, squeeze at the top.",chestpress:"Handles level with mid-chest. Control the way back; don't let the stack touch.",fly:"Elbows soft and locked. Hug a tree, squeeze, slow on the way out.",pecdeck:"Chest up, elbows soft, one-second squeeze in the middle.",dips:"Lean forward for chest, upright for triceps. Shoulders just below elbows.",pushup:"One straight line from head to heels, elbows at 45°, chest touches first.",
   deadlift:"Bar over mid-foot, brace hard, push the floor away. Bar drags up your legs. No rounding.",row:"Hinge to about 45°, pull to your belly button, elbows back, no heaving.",dbrow:"Flat back, elbow to hip like starting a lawnmower, pause at the top.",pullup:"Dead hang, chest to the bar, elbows down to your ribs. No kipping.",chinup:"Palms facing you, full hang, chin clearly over.",pulldown:"Slight lean back, bar to the top of your chest, elbows to your sides, slow return.",cablerow:"Chest up, pull to your stomach, squeeze the shoulder blades. Don't rock.",tbar:"Hinge and brace, pull to the lower chest, pause.",straightarm:"Arms nearly straight, sweep the bar to your thighs with your lats.",shrug:"Straight up to your ears, hold, straight down. No rolling.",
   ohp:"Glutes and abs tight, bar from collarbone straight up, head through at the top.",dbohp:"Back on the pad, press up without clanging the dumbbells.",arnold:"Palms facing you at the bottom, rotate as you press. Smooth.",lateral:"Lead with the elbows to shoulder height. Leave your ego at home.",cablelat:"Cable behind you, constant tension, out to shoulder height.",rearfly:"Hinge forward, open wide, squeeze the back of the shoulders.",facepull:"Rope at face height, pull to your eyes, thumbs back. Your shoulders will thank you.",
   curl:"Elbows pinned, no swinging, squeeze at the top, slow on the way down.",dbcurl:"Turn the pinky up at the top, full stretch at the bottom.",hammer:"Thumbs up, elbows still. Builds the forearms too.",preacher:"Armpits on the pad, full stretch at the bottom, don't drop it.",cablecurl:"Step back for tension, elbows still, squeeze.",inclinecurl:"Arms hang behind you for a big stretch. Lighter than you think.",pushdown:"Elbows glued to your sides, lock out fully, control the way up.",ohext:"Elbows point up, stretch deep behind your head, extend fully.",skull:"Lower to just behind your forehead, elbows narrow. Don't actually crush your skull.",cgbench:"Hands shoulder width, elbows tucked, touch the lower chest.",
@@ -1176,8 +1215,24 @@ function haptic(){try{if(navigator.userActivation&&!navigator.userActivation.has
 function liveBanner(){const A=S.active;return `<button class="live-bn" data-act="go" data-tab="lift"><i></i><b>${esc(A.name)}</b><span id="elapsed2">${clock(Date.now()-A.start)}</span><em>Back to it →</em></button>`}
 function animateCounts(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(const el of $$("[data-count]")){const to=+el.dataset.count;if(!to)continue;const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/750),k=1-Math.pow(1-p,3);el.textContent=Math.round(to*k);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
 
+/* --- the 12 weeks --- */
+function progSheet(){
+  const w=weekNo(),v=volOf(w),rev=w>=WEEKS;let gains="";
+  if(rev||w===6){const L=[];for(const e of S.ex){const p=[];for(const x of S.workouts)if(x.start>=START)for(const it of x.items)if(it.ex===e.id&&nWork(it))p.push(Math.max(...it.sets.filter(isWork).map(s=>isBW(e)?(s.w>0?s.w:s.r):s.w)));if(p.length>1&&p[p.length-1]!==p[0])L.push([e,p[0],p[p.length-1]])}
+    gains=`<div><span class="eyebrow">${rev?"What changed since week 1":"So far"}</span><div class="ml">${L.map(([e,a,b])=>{const u=isBW(e)&&Math.max(a,b)>=0&&!S.workouts.some(x=>x.items.some(i=>i.ex===e.id&&i.sets.some(s=>s.w>0)))?(isTime(e)?" s":" reps"):" "+S.unit,f=u===" "+S.unit?fw:x=>x;return `<div class="got"><b>${esc(e.name)}</b><span>${f(a)} → ${f(b)}${u}</span></div>`}).join("")||`<p class="mute" style="margin-top:8px">Nothing to compare yet.</p>`}</div></div>`}
+  sheet(`<div><h2 class="d t2">${w<1?"Your 12 weeks":w>WEEKS?"Programme finished":`Week ${w} of ${WEEKS}`}</h2><p class="mute" style="margin-top:8px">${weekText()}</p></div>
+    ${w>=1?`<div class="field"><span>Sets this week</span><div class="seg wide">${[["less","About half"],["","As planned"],["full","Full"]].map(([k,l])=>`<button class="${v===k?"on":""}" data-act="vol" data-v="${k}">${l}</button>`).join("")}</div><p class="mute" style="font-size:13px">Only this week. To change one exercise for good, edit the routine in Setup.</p></div>`:""}${gains}
+    <div class="ml">${[["Week 1","2 sets at most, about 3 reps left"],["Week 2","3 sets at most, 2 to 3 reps left"],["Weeks 3–5","Building to full sets"],["Week 6","Check recovery, lighter week if needed"],["Weeks 7–11","Add reps, then weight"],["Week 12","Review"]].map(([a,b],i)=>`<div class="${[1,2,3,6,7,12][i]<=w?"got":""}"><b>${a}</b><small style="text-align:right">${b}</small></div>`).join("")}</div>`);
+}
+
 /* --- extra actions --- */
 Object.assign(ACT,{
+  prog:()=>progSheet(),
+  vol:b=>{S.vol={...(S.vol||{}),[weekNo()]:b.dataset.v};save();applyWeek();render();progSheet()},
+  warmSet:b=>logSet(+b.dataset.i,"w"),
+  exRest:b=>{const e=ex(S.active.items[+b.dataset.i].ex);e.rest=Math.max(15,Math.min(600,restFor(e)+ +b.dataset.v));save();render();ACT.exMenu(b)},
+  exStep:b=>{const e=ex(S.active.items[+b.dataset.i].ex);e.step=+b.dataset.v;save();render();ACT.exMenu(b)},
+  oldExport:()=>exportData(localStorage.getItem(BACKUP)),
   exDetail:b=>openEx(b.dataset.id),
   noteEx:b=>{const e=ex(b.dataset.id);sheet(`<h2 class="d t2">Note · ${esc(e.name)}</h2><textarea class="txt" id="nt" maxlength="200" placeholder="Seat on 4, wide grip, the blue bench by the window…">${esc(e.note||"")}</textarea><button class="btn pri wide" data-act="noteSave" data-id="${e.id}">Save</button>`)},
   noteSave:b=>{const e=ex(b.dataset.id);e.note=$("#nt").value.trim();save();closeSheet();render();toast("Note saved")},
@@ -1192,7 +1247,7 @@ Object.assign(ACT,{
 });
 
 /* go */
-if(S.plan!==PLAN_ID&&S.planSkip!==PLAN_ID)usePlan();
+if(!onPlan()&&S.planSkip!==PLAN_ID&&!S.active)usePlan();
 render();wake();animateCounts();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
