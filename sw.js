@@ -1,6 +1,6 @@
 /* Lifts offline cache. The page is network-first (so updates land), everything else cache-first.
    Bump C when the icons change. */
-const C = "bruvlifts-v7";
+const C = "bruvlifts-v8";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

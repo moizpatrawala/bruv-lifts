@@ -766,7 +766,7 @@ async function finish(){
     r.items.push(...added.map(it=>{const ws=it.sets.filter(isWork);return {ex:it.ex,sets:ws.length,reps:ws[0].r}}));
   const w={id:A.id,name:A.name.trim()||"Workout",routine:A.routine,start:A.start,end:Date.now(),items,plan:planned(A)};
   S.workouts.push(w);S.workouts.sort((a,b)=>a.start-b.start);S.active=null;$("#toast").hidden=true;save();unwake();haptic();
-  const nt=checkTrophies();save();TAB="lift";render();scrollTo(0,0);wave(1);setTimeout(()=>summary(w,nt),CALM.matches?0:750);
+  const nt=checkTrophies();save();macSend();TAB="lift";render();scrollTo(0,0);wave(1);setTimeout(()=>summary(w,nt),CALM.matches?0:750);
 }
 function summary(w,nt){
   const {flags}=scan(),prs=[];
@@ -891,6 +891,7 @@ function vYou(){
   <section class="card"><span class="eyebrow">Toolbox</span><div class="toolgrid"><button class="tool" data-act="plates"><b>Plate math</b></button><button class="tool" data-act="orm"><b>1RM & %</b></button><button class="tool" data-act="bwLog"><b>Bodyweight</b></button></div></section>
   <section class="card"><span class="eyebrow">Backup</span><p class="mute">Everything lives on this phone only. Export now and then (save to Files or send it to yourself) so a lost phone doesn't take your PRs with it.</p>
     <div class="row2"><button class="btn sm" data-act="export">Export</button><button class="btn sm" data-act="import">Import</button></div></section>
+  ${macRow()}
   <button class="link danger" data-act="reset">Wipe everything</button>
   <p class="mute center dim" style="font-size:12px">${S.workouts.length} workouts on this phone</p>`;
 }
@@ -1012,7 +1013,7 @@ const ACT={
   edDel:async()=>{const id=ED.id;if(await ask(`Delete "${ED.name}"?`,"Delete")){S.ex=S.ex.filter(e=>e.id!==id);save();lib();render()}},
   export:()=>exportData(),
   import:()=>$("#importFile").click(),
-  reset:async()=>{if(!(await ask("Wipe every workout, PR and setting on this phone?","Wipe it")))return;if(!(await ask("This can't be undone. Export a backup first if you want one.","Wipe for real")))return;localStorage.removeItem(KEY);S=defaults();save();go("lift")}
+  reset:async()=>{if(!(await ask("Wipe every workout, PR and setting on this phone?","Wipe it")))return;if(!(await ask("This can't be undone. Export a backup first if you want one.","Wipe for real")))return;localStorage.removeItem(KEY);M=null;mSave();S=defaults();save();go("lift")}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&ACT[b.dataset.act]){e.preventDefault();ACT[b.dataset.act](b,e)}});
 $$(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(TAB===b.dataset.tab){scrollTo({top:0,behavior:"smooth"});return}go(b.dataset.tab)}));
@@ -1246,9 +1247,60 @@ Object.assign(ACT,{
   logWarm:b=>{const i=+b.dataset.i,it=S.active.items[i],wu=warmups(it);if(!wu)return;for(const [w,r] of wu)it.sets.push({w:fromD(w),r,at:Date.now(),t:"w"});save();render();haptic();},
 });
 
+/* ============ Mac: leaves a locked summary in the letterbox when something changed ============ */
+/* Kept apart from S, so it is never in a backup. The Mac's code brings the address, the phone's secret and the key. */
+const MKEY="bruvlifts.mac",DAYS=14;
+let M=null;try{M=JSON.parse(localStorage.getItem(MKEY))}catch(e){}
+const mSave=()=>{try{M?localStorage.setItem(MKEY,JSON.stringify(M)):localStorage.removeItem(MKEY)}catch(e){}};
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+/* Only what the Mac shows: the plan and the last two weeks. No name, body weight, notes or older history. */
+function macSummary(){
+  const since=Date.now()-DAYS*864e5,workouts=S.workouts.filter(w=>w.start>=since).map(({id,name,routine,start,end,items})=>({id,name,routine,start,end,items:items.map(({ex,target,sets})=>({ex,target,sets:sets.map(({w,r,t})=>t?{w,r,t}:{w,r})}))}));
+  const routines=S.routines.map(({id,name,days,items,ramp})=>({id,name,days,ramp,items:items.map(({ex,sets,reps})=>({ex,sets,reps}))}));
+  const used=new Set([...workouts,...routines].flatMap(x=>x.items.map(i=>i.ex)));
+  return {v:S.v,routines,workouts,ex:S.ex.filter(e=>used.has(e.id)).map(({id,name})=>({id,name}))};
+}
+let mBusy=false,mAgain=false;
+async function macSend(retry=true){
+  if(!M||M.off)return false;if(mBusy){mAgain=true;return false}mBusy=true;let ok=false;
+  try{
+    const state=macSummary(),what=new Date().toDateString()+JSON.stringify(state);
+    if(M.sent===what)ok=true;
+    else{
+      const n=Math.max(Date.now(),(M.n||0)+1);M.n=n;mSave();
+      const k=await crypto.subtle.importKey("raw",unb64(M.k),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12));
+      const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode("bruvlifts-1")},k,new TextEncoder().encode(JSON.stringify({app:"bruvlifts",exported:new Date(n).toISOString(),n,state}))));
+      const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+      const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),15000);
+      try{const r=await fetch(M.u+"/box",{method:"PUT",headers:{Authorization:"Bearer "+M.w},body:b64(all),signal:stop.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+        if(r.status===401){M.off=true;mSave()}
+        else if(r.ok){M.sent=what;M.at=Date.now();mSave();ok=true}}
+      finally{clearTimeout(tm)}
+    }
+  }catch(e){}
+  mBusy=false;if(mAgain){mAgain=false;return macSend(retry)}
+  if(!ok&&retry&&M&&!M.off)setTimeout(()=>macSend(false),2500);
+  return ok;
+}
+function macJoin(code){
+  const p=String(code).trim().split("|");
+  if(p.length!==4||p[0]!=="lifts1"||!/^(https:\/\/[a-z0-9.-]+|http:\/\/127\.0\.0\.1:\d+)$/.test(p[1])||!/^[\w-]{43}$/.test(p[2])||!/^[\w-]{43}$/.test(p[3]))return false;
+  M={u:p[1],w:p[2],k:p[3],n:M&&M.n||0};mSave();return true;
+}
+const macRow=()=>`<section class="card"><span class="eyebrow">Mac</span><p class="mute">${!M?"Show your workouts on your Mac. In moizOS, open Bruv Lifts on Today and copy the code for your iPhone.":M.off?"Your Mac has made a new code. Connect again to keep sending.":M.at?"Last sent "+new Date(M.at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+". It sends by itself.":"Connected. Not sent yet."}</p><div class="row2">${M&&!M.off?`<button class="btn sm" data-act="macNow">Send now</button><button class="btn sm" data-act="macStop">Disconnect</button>`:`<button class="btn sm" data-act="macPair">Connect to Mac</button>`}</div></section>`;
+Object.assign(ACT,{
+  macPair:()=>{sheet(`<p class="d t2" style="font-size:21px;line-height:1.2">Paste the code from your Mac</p><input class="txt" id="macCode" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code from your Mac" placeholder="lifts1|…"><div class="row2"><button class="btn" data-act="closeSheet">Cancel</button><button class="btn pri" data-act="macGo">Connect</button></div>`)},
+  macGo:async()=>{if(!macJoin($("#macCode").value)){toast("That isn't a code from moizOS.");return}closeSheet();const ok=await macSend(false);render();toast(ok?"Connected to your Mac":M.off?"Your Mac didn't accept that code.":"Connected. It will send when you're online.")},
+  macNow:async()=>{delete M.sent;const ok=await macSend(false);render();toast(ok?"Sent to your Mac":M.off?"Connect again. Your Mac has a new code.":"Couldn't send. It will try again.")},
+  macStop:async()=>{if(await ask("Stop sending workouts to your Mac?","Disconnect")){M=null;mSave();render()}}
+});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")macSend()});
+addEventListener("online",()=>macSend());
+
 /* go */
 if(!onPlan()&&S.planSkip!==PLAN_ID&&!S.active)usePlan();
-render();wake();animateCounts();
+render();wake();animateCounts();macSend();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
